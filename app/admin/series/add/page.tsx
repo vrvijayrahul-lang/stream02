@@ -122,6 +122,7 @@ export default function AddSeriesPage() {
     setSubmitting(true);
     try {
       const castArray = form.cast ? form.cast.split(",").map((c) => c.trim()) : [];
+      const timestamp = Date.now();
       await addSeries({
         title: form.title,
         slug: slugify(form.title),
@@ -141,6 +142,8 @@ export default function AddSeriesPage() {
         backdropURL: form.backdropURL,
         trailerURL: form.trailerURL,
         viewCount: 0,
+        createdAt: timestamp,
+        updatedAt: timestamp,
       });
 
       toast.success("TV Series added successfully!");
